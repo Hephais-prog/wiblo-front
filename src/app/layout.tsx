@@ -1,22 +1,38 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+'use client';
+import Navbar from '@/components/Navbar';
+import { createTheme } from '@mui/material/styles';
+import { ThemeProvider }from "@mui/material";
 
-export const metadata: Metadata = {
-  title: "Wiblo !",
-  description: "wiblo",
-};
+import { ReactNode } from 'react';
+import './globals.css';
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+
+const theme = createTheme({
+  palette: {
+    primary: {
+      light: '#000000ff',
+      main: '#000000ff',
+      dark: '#000000ff',
+      contrastText: '#ffffffff',
+    },
+    secondary: {
+      light: '#eb0707ff',
+      main: '#5f5e5eff',
+      dark: '#5f5e5eff',
+      contrastText: '#ffffffff',
+    },
+  },
+});
+
+
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="fr">
       <body>
-        <div className="bg-amber-200">Bar de navigation</div>
-        <div className="ml-4 mr-4 bg-red-200">{children}</div>
+        <ThemeProvider theme={theme}>
+        <Navbar />
+        <main style={{ padding: '2rem' }}>{children}</main>
+        </ThemeProvider>
       </body>
     </html>
   );
